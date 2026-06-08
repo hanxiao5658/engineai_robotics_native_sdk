@@ -1,0 +1,7 @@
+engineai_robotics_env
+
+./scripts/run_mujoco.sh t800
+
+./run.sh
+
+python3 tools/virtual_gamepad/virtual_gamepad.py
