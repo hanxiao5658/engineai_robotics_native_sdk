@@ -64,6 +64,7 @@ void HardwareInterfaceNode::Stop() {
 
 void HardwareInterfaceNode::TimerCallback() {
   PublishImuInfo();
+  PublishSimBaseInfo(); // add by hanxiao for sim
   PublishMotorState();
   PublishMotorCommand();
   PublishJointState();
@@ -121,7 +122,8 @@ bool HardwareInterfaceNode::CreatePublisher() {
   motor_debug_msg_ = std::make_shared<interface_protocol::msg::MotorDebug>();
   power_info_msg_ = std::make_shared<interface_protocol::msg::PowerInfo>();
   joint_state_msg_ = std::make_shared<interface_protocol::msg::JointState>();
-  joint_command_feedback_msg_ = std::make_shared<interface_protocol::msg::JointCommand>();
+  joint_command_feedback_msg_ = std::make_shared<interface_protocol::msg::JointCommand>(); 
+  sim_base_info_msg_ = std::make_shared<interface_protocol::msg::LinkInfo>(); // add by hanxiao for sim
 
   try {
     if (publish_topics.contains("imu_info")) {
@@ -162,6 +164,13 @@ bool HardwareInterfaceNode::CreatePublisher() {
       joint_command_feedback_pub_ = this->create_publisher<interface_protocol::msg::JointCommand>(
           publish_topics.at("joint_command_feedback"), qos);
       LOG(INFO) << "Create " << publish_topics.at("joint_command_feedback") << " publisher success";
+    }
+    // add by hanxiao for sim
+    if (publish_topics.contains("sim_base_info")) {
+      sim_base_info_pub_ =this->create_publisher<interface_protocol::msg::LinkInfo>(
+              publish_topics.at("sim_base_info"), qos);
+      LOG(INFO) << "Create " << publish_topics.at("sim_base_info")
+                << " publisher success";
     }
     return true;
   } catch (const std::exception& e) {
@@ -275,6 +284,28 @@ void HardwareInterfaceNode::PublishMotorDebug() {
 
   motor_debug_pub_->publish(*motor_debug_msg_);
 }
+
+// add by hanxiao for sim
+void HardwareInterfaceNode::PublishSimBaseInfo() {
+  if (!sim_base_info_pub_) {
+    return;
+  }
+
+  auto base_info = data_store_->simulated_base_state_in_world.Get();
+  if (!base_info) {
+    return;
+  }
+
+  ToRos2Msg(base_info->frame, *sim_base_info_msg_);
+
+  sim_base_info_msg_->header.stamp = this->now();
+  sim_base_info_msg_->header.frame_id = "world";
+
+  sim_base_info_pub_->publish(*sim_base_info_msg_);
+}
+
+
+
 
 void HardwareInterfaceNode::PublishPowerInfo() {
   if (!power_info_pub_) {

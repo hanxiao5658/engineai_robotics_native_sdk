@@ -120,3 +120,7 @@ source /opt/ros/humble/setup.bash
 export ROS_LOCALHOST_ONLY=1
 export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 export PATH="$PATH:$HOME/.local/bin"
+
+# add by hanxiao for sim 
+source ~/workspaces/engineai_robotics_native_sdk/build/ros2_env/install/setup.bash
+

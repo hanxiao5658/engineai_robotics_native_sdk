@@ -14,6 +14,9 @@
 #include "power_info/power_info.h"
 #include "variant_store/variant_store.h"
 
+// add by hanxiao for sim
+#include "interface_protocol/msg/link_info.hpp"
+
 namespace ros2 {
 class HardwareInterfaceNode final : public LogicNode {
  public:
@@ -40,6 +43,8 @@ class HardwareInterfaceNode final : public LogicNode {
   void PublishMotorCommand();
   void PublishJointState();
   void PublishJointCommandFeedback();
+
+  void PublishSimBaseInfo(); // add by hanxiao for sim
 
   void LedControlCallback(const interface_protocol::msg::LedControl::SharedPtr msg);
 
@@ -78,6 +83,10 @@ class HardwareInterfaceNode final : public LogicNode {
   data::Subscriber<data::GamepadInfo> gamepad_subscriber_;
   data::Subscriber<data::MotorDebug> motor_debug_subscriber_;
   data::Subscriber<data::PowerInfo> power_info_subscriber_;
+
+  // add by hanxiao for sim
+  rclcpp::Publisher<interface_protocol::msg::LinkInfo>::SharedPtr sim_base_info_pub_;
+  std::shared_ptr<interface_protocol::msg::LinkInfo> sim_base_info_msg_;
 };
 
 REGISTER_LOGIC_NODE_TYPE(HardwareInterfaceNode, "hardware_interface_node");
