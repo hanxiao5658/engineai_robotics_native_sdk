@@ -3,6 +3,8 @@ import sys
 import math
 import time
 from typing import Optional
+import threading
+import copy
 
 SDK_DIR = os.path.expanduser("~/workspaces/engineai_robotics_native_sdk")
 VIRTUAL_GAMEPAD_DIR = os.path.join(SDK_DIR, "tools", "virtual_gamepad")
@@ -51,7 +53,13 @@ class TargetPoseToGamepadLCM(Node):
     def __init__(self):
         super().__init__("target_pose_to_gamepad_lcm")
 
-        # -------- Parameters --------
+        # -------- Parameters set--------
+        self.declare_parameter("sdk_lcm_channel", "virtual_gamepad/gamepad_keys")
+        self.declare_parameter("manual_lcm_channel", "manual_gamepad/gamepad_keys")
+
+        self.declare_parameter("manual_deadband", 0.05)
+        self.declare_parameter("manual_override_hold", 0.5)
+        self.declare_parameter("estop_latch", True)
         self.declare_parameter("target_x", 0.0)
         self.declare_parameter("target_y", 0.0)
         self.declare_parameter("target_yaw", 0.0)  # rad
@@ -66,9 +74,9 @@ class TargetPoseToGamepadLCM(Node):
         self.declare_parameter("kp_yaw", 0.8)
 
         # Saturation
-        self.declare_parameter("max_forward", 0.5)
-        self.declare_parameter("max_lateral", 0.4)
-        self.declare_parameter("max_turn", 0.4)
+        self.declare_parameter("max_forward", 0.9)
+        self.declare_parameter("max_lateral", 0.9)
+        self.declare_parameter("max_turn", 0.9)
 
         # Deadband and tolerance
         self.declare_parameter("position_tolerance", 0.10)  # m
@@ -89,6 +97,14 @@ class TargetPoseToGamepadLCM(Node):
         self.declare_parameter("forward_sign", 1.0)
         self.declare_parameter("lateral_sign", 1.0)
         self.declare_parameter("yaw_sign", -1.0)
+
+        # -------- Parameters READ--------
+        self.sdk_lcm_channel = str(self.get_parameter("sdk_lcm_channel").value)
+        self.manual_lcm_channel = str(self.get_parameter("manual_lcm_channel").value)
+
+        self.manual_deadband = float(self.get_parameter("manual_deadband").value)
+        self.manual_override_hold = float(self.get_parameter("manual_override_hold").value)
+        self.estop_latch = bool(self.get_parameter("estop_latch").value)
 
         # DEbug --------
         self.declare_parameter("debug_print", True)
@@ -137,7 +153,21 @@ class TargetPoseToGamepadLCM(Node):
         
 
         # -------- LCM publisher --------
-        self.lcm_handle = lcm.LCM(self.lcm_url)
+        #self.lcm_handle = lcm.LCM(self.lcm_url)
+        self.lcm_pub = lcm.LCM(self.lcm_url)
+        self.lcm_sub = lcm.LCM(self.lcm_url)
+
+        self.manual_lock = threading.Lock()
+        self.last_manual_msg = None
+        self.last_manual_msg_time = 0.0
+        self.last_manual_active_time = 0.0
+        self.estop_latched = False
+
+        self.lcm_sub.subscribe(self.manual_lcm_channel, self.manual_lcm_callback)
+
+        self.lcm_thread_running = True
+        self.lcm_thread = threading.Thread(target=self.lcm_spin_thread, daemon=True)
+        self.lcm_thread.start()
 
         # -------- ROS2 subscription --------
         pose_qos = QoSProfile(
@@ -219,9 +249,24 @@ class TargetPoseToGamepadLCM(Node):
             lb=lb,
             b=b,
         )
-        self.lcm_handle.publish(self.lcm_channel, msg.encode())
+        #self.lcm_handle.publish(self.lcm_channel, msg.encode())
+        self.lcm_pub.publish(self.sdk_lcm_channel, msg.encode())
 
     def control_loop(self):
+
+        override_state, manual_msg = self.get_manual_override_msg()
+
+        if override_state == "latched":
+            # 急停锁存后，不再执行自动控制
+            self.forward_manual_gamepad(manual_msg, "ESTOP_LATCHED")
+            return
+
+        if override_state == "active":
+            # 手柄最近有输入，直接转发手柄输入，不执行自动控制
+            self.forward_manual_gamepad(manual_msg, "MANUAL_ACTIVE")
+            print("manual_gamepad input!!!!!!!")
+            return
+
         # Optional: send LB+B at startup to enter walk mode.
         if self.auto_walk and (time.time() - self.start_time < self.auto_walk_duration):
             self.publish_gamepad(lb=True, b=True)
@@ -314,6 +359,91 @@ class TargetPoseToGamepadLCM(Node):
         self.last_debug_time = now
         self.get_logger().info(text)
 
+    def lcm_spin_thread(self):
+        while self.lcm_thread_running and rclpy.ok():
+            try:
+                self.lcm_sub.handle_timeout(50)
+            except Exception as e:
+                self.get_logger().warn(f"LCM manual input error: {e}")
+
+
+    def manual_lcm_callback(self, channel, data):
+        try:
+            msg = GamepadKeys.decode(data)
+        except Exception as e:
+            self.get_logger().warn(f"Failed to decode manual gamepad msg: {e}")
+            return
+
+        now = time.time()
+        active = self.is_gamepad_active(msg)
+
+        with self.manual_lock:
+            self.last_manual_msg = msg
+            self.last_manual_msg_time = now
+
+            if active:
+                self.last_manual_active_time = now
+
+            # LB + RB 作为急停/切 passive，建议锁存，防止自动控制马上恢复
+            if self.estop_latch:
+                if len(msg.digital_states) >= 2:
+                    lb_pressed = msg.digital_states[0] == 1
+                    rb_pressed = msg.digital_states[1] == 1
+                    if lb_pressed and rb_pressed:
+                        self.estop_latched = True
+                        self.get_logger().warn(
+                            "ESTOP latched by manual gamepad: LB + RB. "
+                            "Auto control is disabled until this node is restarted."
+                        )
+
+
+    def is_gamepad_active(self, msg: GamepadKeys) -> bool:
+        # 任意按钮按下，认为人工接管
+        if any(v != 0 for v in msg.digital_states):
+            return True
+
+        # 任意摇杆/扳机超过死区，认为人工接管
+        if any(abs(v) > self.manual_deadband for v in msg.analog_states):
+            return True
+
+        return False
+
+
+    def get_manual_override_msg(self):
+        now = time.time()
+
+        with self.manual_lock:
+            if self.estop_latched:
+                return "latched", self.last_manual_msg
+
+            if self.last_manual_msg is None:
+                return "none", None
+
+            # 手柄最近有过有效输入，则保持一小段 override 时间
+            if now - self.last_manual_active_time < self.manual_override_hold:
+                return "active", self.last_manual_msg
+
+            return "none", None
+
+    def forward_manual_gamepad(self, manual_msg: GamepadKeys, reason: str):
+        if manual_msg is None:
+            self.publish_gamepad(0.0, 0.0, 0.0)
+            return
+
+        out = GamepadKeys()
+        out.timestamp = int(time.time() * 1_000_000)
+        out.digital_states = list(manual_msg.digital_states)
+        out.analog_states = list(manual_msg.analog_states)
+
+        self.lcm_pub.publish(self.sdk_lcm_channel, out.encode())
+
+        self.debug_log(
+            f"MANUAL OVERRIDE [{reason}] | "
+            f"LX_forward={out.analog_states[2]:.3f}, "
+            f"LY_right={out.analog_states[3]:.3f}, "
+            f"RY_turn_right={out.analog_states[5]:.3f}, "
+            f"buttons={list(out.digital_states)}"
+        )
 
 def main():
     rclpy.init()

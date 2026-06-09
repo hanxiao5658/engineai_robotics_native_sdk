@@ -1,0 +1,35 @@
+running egg_info
+creating ../../build/engineai_pose_controller/engineai_pose_controller.egg-info
+writing ../../build/engineai_pose_controller/engineai_pose_controller.egg-info/PKG-INFO
+writing dependency_links to ../../build/engineai_pose_controller/engineai_pose_controller.egg-info/dependency_links.txt
+writing entry points to ../../build/engineai_pose_controller/engineai_pose_controller.egg-info/entry_points.txt
+writing requirements to ../../build/engineai_pose_controller/engineai_pose_controller.egg-info/requires.txt
+writing top-level names to ../../build/engineai_pose_controller/engineai_pose_controller.egg-info/top_level.txt
+writing manifest file '../../build/engineai_pose_controller/engineai_pose_controller.egg-info/SOURCES.txt'
+reading manifest file '../../build/engineai_pose_controller/engineai_pose_controller.egg-info/SOURCES.txt'
+writing manifest file '../../build/engineai_pose_controller/engineai_pose_controller.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/build/engineai_pose_controller/build
+creating /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/build/engineai_pose_controller/build/lib
+creating /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/build/engineai_pose_controller/build/lib/engineai_pose_controller
+copying engineai_pose_controller/__init__.py -> /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/build/engineai_pose_controller/build/lib/engineai_pose_controller
+copying engineai_pose_controller/global_pose_gamepad_controller.py -> /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/build/engineai_pose_controller/build/lib/engineai_pose_controller
+running install
+running install_lib
+creating /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/lib/python3.10/site-packages/engineai_pose_controller
+copying /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/build/engineai_pose_controller/build/lib/engineai_pose_controller/__init__.py -> /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/lib/python3.10/site-packages/engineai_pose_controller
+copying /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/build/engineai_pose_controller/build/lib/engineai_pose_controller/global_pose_gamepad_controller.py -> /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/lib/python3.10/site-packages/engineai_pose_controller
+byte-compiling /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/lib/python3.10/site-packages/engineai_pose_controller/__init__.py to __init__.cpython-310.pyc
+byte-compiling /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/lib/python3.10/site-packages/engineai_pose_controller/global_pose_gamepad_controller.py to global_pose_gamepad_controller.cpython-310.pyc
+running install_data
+creating /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/share/ament_index
+creating /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/share/ament_index/resource_index
+creating /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/share/ament_index/resource_index/packages
+copying resource/engineai_pose_controller -> /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/share/ament_index/resource_index/packages
+copying package.xml -> /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/share/engineai_pose_controller
+running install_egg_info
+Copying ../../build/engineai_pose_controller/engineai_pose_controller.egg-info to /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/lib/python3.10/site-packages/engineai_pose_controller-0.0.0-py3.10.egg-info
+running install_scripts
+Installing global_pose_gamepad_controller script to /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/lib/engineai_pose_controller
+writing list of installed files to '/home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/build/engineai_pose_controller/install.log'

@@ -1,0 +1,37 @@
+[0.241s] Invoking command in '/home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/src/engineai_pose_controller': PYTHONPATH=/home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/build/engineai_pose_controller/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/engineai_pose_controller build --build-base /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/build/engineai_pose_controller/build install --record /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/build/engineai_pose_controller/install.log --single-version-externally-managed install_data
+[0.330s] running egg_info
+[0.330s] creating ../../build/engineai_pose_controller/engineai_pose_controller.egg-info
+[0.330s] writing ../../build/engineai_pose_controller/engineai_pose_controller.egg-info/PKG-INFO
+[0.330s] writing dependency_links to ../../build/engineai_pose_controller/engineai_pose_controller.egg-info/dependency_links.txt
+[0.330s] writing entry points to ../../build/engineai_pose_controller/engineai_pose_controller.egg-info/entry_points.txt
+[0.330s] writing requirements to ../../build/engineai_pose_controller/engineai_pose_controller.egg-info/requires.txt
+[0.330s] writing top-level names to ../../build/engineai_pose_controller/engineai_pose_controller.egg-info/top_level.txt
+[0.330s] writing manifest file '../../build/engineai_pose_controller/engineai_pose_controller.egg-info/SOURCES.txt'
+[0.331s] reading manifest file '../../build/engineai_pose_controller/engineai_pose_controller.egg-info/SOURCES.txt'
+[0.332s] writing manifest file '../../build/engineai_pose_controller/engineai_pose_controller.egg-info/SOURCES.txt'
+[0.332s] running build
+[0.332s] running build_py
+[0.332s] creating /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/build/engineai_pose_controller/build
+[0.332s] creating /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/build/engineai_pose_controller/build/lib
+[0.332s] creating /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/build/engineai_pose_controller/build/lib/engineai_pose_controller
+[0.332s] copying engineai_pose_controller/__init__.py -> /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/build/engineai_pose_controller/build/lib/engineai_pose_controller
+[0.332s] copying engineai_pose_controller/global_pose_gamepad_controller.py -> /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/build/engineai_pose_controller/build/lib/engineai_pose_controller
+[0.332s] running install
+[0.332s] running install_lib
+[0.332s] creating /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/lib/python3.10/site-packages/engineai_pose_controller
+[0.332s] copying /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/build/engineai_pose_controller/build/lib/engineai_pose_controller/__init__.py -> /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/lib/python3.10/site-packages/engineai_pose_controller
+[0.332s] copying /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/build/engineai_pose_controller/build/lib/engineai_pose_controller/global_pose_gamepad_controller.py -> /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/lib/python3.10/site-packages/engineai_pose_controller
+[0.332s] byte-compiling /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/lib/python3.10/site-packages/engineai_pose_controller/__init__.py to __init__.cpython-310.pyc
+[0.332s] byte-compiling /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/lib/python3.10/site-packages/engineai_pose_controller/global_pose_gamepad_controller.py to global_pose_gamepad_controller.cpython-310.pyc
+[0.333s] running install_data
+[0.333s] creating /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/share/ament_index
+[0.333s] creating /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/share/ament_index/resource_index
+[0.333s] creating /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/share/ament_index/resource_index/packages
+[0.334s] copying resource/engineai_pose_controller -> /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/share/ament_index/resource_index/packages
+[0.334s] copying package.xml -> /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/share/engineai_pose_controller
+[0.334s] running install_egg_info
+[0.334s] Copying ../../build/engineai_pose_controller/engineai_pose_controller.egg-info to /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/lib/python3.10/site-packages/engineai_pose_controller-0.0.0-py3.10.egg-info
+[0.335s] running install_scripts
+[0.343s] Installing global_pose_gamepad_controller script to /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/lib/engineai_pose_controller
+[0.343s] writing list of installed files to '/home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/build/engineai_pose_controller/install.log'
+[0.353s] Invoked command in '/home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/src/engineai_pose_controller' returned '0': PYTHONPATH=/home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/build/engineai_pose_controller/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/engineai_pose_controller build --build-base /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/build/engineai_pose_controller/build install --record /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/build/engineai_pose_controller/install.log --single-version-externally-managed install_data

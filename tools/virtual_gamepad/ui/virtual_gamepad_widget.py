@@ -565,7 +565,9 @@ class VirtualGamepadWidget(QWidget):
         # Always refresh the timestamp before publishing.
         gamepad_keys.timestamp = int(time.time() * 1_000_000)
 
+        # changede by hanxiao for sim
         lcm_handle.publish("virtual_gamepad/gamepad_keys", gamepad_keys.encode())
+        #lcm_handle.publish("manual_gamepad/gamepad_keys", gamepad_keys.encode())
 
         # Update the status light color based on the current input state.
         if all(x == 0 for x in gamepad_keys.digital_states) and all(abs(x) < 1e-6 for x in gamepad_keys.analog_states):

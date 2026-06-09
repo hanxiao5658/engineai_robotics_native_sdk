@@ -1,0 +1,19 @@
+running develop
+/usr/lib/python3/dist-packages/setuptools/command/easy_install.py:158: EasyInstallDeprecationWarning: easy_install command is deprecated. Use build and pip and other standards-based tools.
+  warnings.warn(
+running egg_info
+writing engineai_pose_controller.egg-info/PKG-INFO
+writing dependency_links to engineai_pose_controller.egg-info/dependency_links.txt
+writing entry points to engineai_pose_controller.egg-info/entry_points.txt
+writing requirements to engineai_pose_controller.egg-info/requires.txt
+writing top-level names to engineai_pose_controller.egg-info/top_level.txt
+reading manifest file 'engineai_pose_controller.egg-info/SOURCES.txt'
+writing manifest file 'engineai_pose_controller.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/lib/python3.10/site-packages/engineai-pose-controller.egg-link (link to .)
+Installing global_pose_gamepad_controller script to /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/lib/engineai_pose_controller
+
+Installed /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/build/engineai_pose_controller
+running symlink_data
+symbolically linking /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/build/engineai_pose_controller/resource/engineai_pose_controller -> /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/share/ament_index/resource_index/packages
+symbolically linking /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/build/engineai_pose_controller/package.xml -> /home/hanxiao/workspaces/engineai_robotics_native_sdk/ros2_ws/install/engineai_pose_controller/share/engineai_pose_controller

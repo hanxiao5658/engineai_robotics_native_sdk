@@ -1,0 +1,9 @@
+source;share/engineai_pose_controller/hook/pythonpath.ps1
+source;share/engineai_pose_controller/hook/pythonpath.dsv
+source;share/engineai_pose_controller/hook/pythonpath.sh
+source;share/engineai_pose_controller/hook/ament_prefix_path.ps1
+source;share/engineai_pose_controller/hook/ament_prefix_path.dsv
+source;share/engineai_pose_controller/hook/ament_prefix_path.sh
+source;../../build/engineai_pose_controller/share/engineai_pose_controller/hook/pythonpath_develop.ps1
+source;../../build/engineai_pose_controller/share/engineai_pose_controller/hook/pythonpath_develop.dsv
+source;../../build/engineai_pose_controller/share/engineai_pose_controller/hook/pythonpath_develop.sh
